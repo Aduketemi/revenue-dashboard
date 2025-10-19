@@ -25,7 +25,7 @@ describe("Navbar", () => {
 
   it("has Revenue link highlighted", () => {
     render(<Navbar />)
-    const revenueLink = screen.getByText(/Revenue/).closest("a")
+    const revenueLink = screen.getByText(/Revenue/).closest("button")
     expect(revenueLink).toHaveClass("bg-black", "text-white")
   })
 })

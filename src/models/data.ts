@@ -15,7 +15,9 @@ export interface Transaction {
 }
 
 export interface UserData {
-  balance: number
+  first_name: string
+  last_name: string
+  email: string
 }
 
 export interface WalletData {

@@ -1,5 +1,4 @@
 import Navbar from "./components/Navbar"
-import Sidebar from "./components/Sidebar"
 import RevenuePage from "./pages/RevenuePage"
 import FloatingSidebar from "./components/FloatingSidebar"
 import FilterDrawer from "./components/FilterDrawer"
@@ -10,7 +9,6 @@ function App() {
   
   return (
     <div className="flex h-screen ">
-      {/* <Sidebar /> */}
       <FloatingSidebar />
       <div className="flex-1 flex flex-col">
         <Navbar />

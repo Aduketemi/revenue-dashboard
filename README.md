@@ -1,4 +1,4 @@
-# Revenue Dashboard - React Application
+# Mainstack Dashboard - React Application
 
 A pixel-perfect financial dashboard built with React, TypeScript, Vite, and Tailwind CSS. Features real-time data fetching from a REST API, comprehensive unit tests, and a responsive design.
 
@@ -67,28 +67,6 @@ npm run test:ui
 npm run test:coverage
 \`\`\`
 
-## Project Structure
-
-\`\`\`
-src/
-├── components/
-│   ├── Navbar.tsx              # Top navigation bar
-│   ├── Sidebar.tsx             # Left sidebar navigation
-│   ├── BalanceCard.tsx         # Available balance display
-│   ├── RevenueChart.tsx        # Revenue trend chart
-│   ├── MetricsPanel.tsx        # Financial metrics display
-│   ├── TransactionList.tsx     # Transaction table
-│   └── __tests__/              # Component tests
-├── pages/
-│   └── RevenuePage.tsx         # Main revenue page
-├── hooks/
-│   ├── useApi.ts               # API data fetching hook
-│   └── __tests__/              # Hook tests
-├── App.tsx                     # Root component
-├── main.tsx                    # Entry point
-└── index.css                   # Global styles
-\`\`\`
-
 ## API Integration
 
 The application fetches data from: `https://fe-task-api.mainstack.io`
@@ -103,7 +81,7 @@ The application fetches data from: `https://fe-task-api.mainstack.io`
 ### Components
 
 1. **Navbar** - Navigation with active Revenue tab indicator
-2. **Sidebar** - Icon-based navigation for different sections
+2. **FloatingSidebar** - Icon-based navigation for different sections
 3. **BalanceCard** - Displays available balance with withdraw button
 4. **RevenueChart** - Line chart showing revenue trends over time
 5. **MetricsPanel** - Displays key financial metrics with info icons
@@ -124,7 +102,7 @@ The project includes comprehensive unit tests for:
 
 ### Test Files:
 - `src/components/__tests__/Navbar.test.tsx`
-- `src/components/__tests__/Sidebar.test.tsx`
+- `src/components/__tests__/FloatingSidebar.test.tsx`
 - `src/components/__tests__/BalanceCard.test.tsx`
 - `src/components/__tests__/RevenueChart.test.tsx`
 - `src/components/__tests__/MetricsPanel.test.tsx`
@@ -133,65 +111,8 @@ The project includes comprehensive unit tests for:
 
 ## Styling
 
-The application uses Tailwind CSS with a custom color scheme:
-- **Primary**: Black (#000000)
-- **Secondary**: Orange (#ea580c)
-- **Neutrals**: Gray scale for backgrounds and text
-
+The application uses Tailwind CSS with a custom color scheme.
 All components are styled with Tailwind utility classes for consistency and maintainability.
-
-## Deployment
-
-### Deploy to Vercel (Recommended)
-
-1. Push your code to GitHub
-2. Connect your repository to Vercel
-3. Vercel will automatically detect the Vite configuration
-4. Your app will be deployed at a Vercel URL
-
-### Deploy to Other Platforms
-
-The `npm run build` command generates a `dist/` folder that can be deployed to:
-- Netlify
-- GitHub Pages
-- AWS S3 + CloudFront
-- Any static hosting service
-
-## Development Tips
-
-1. **Hot Module Replacement (HMR)** - Changes are reflected instantly during development
-2. **TypeScript** - Full type checking for better development experience
-3. **Testing** - Run tests in watch mode with `npm run test -- --watch`
-4. **Debugging** - Use browser DevTools and React DevTools extension
-
-## Troubleshooting
-
-### npm install fails
-- Clear npm cache: `npm cache clean --force`
-- Delete `node_modules` and `package-lock.json`, then reinstall
-- Ensure Node.js version is 16 or higher
-
-### Port 3000 already in use
-- Change port in `vite.config.ts` server configuration
-- Or kill the process using port 3000
-
-### Tests not running
-- Ensure `vitest` is installed: `npm install`
-- Check that test files follow the naming pattern: `*.test.tsx` or `*.test.ts`
-
-## Performance Optimizations
-
-- Lazy loading of components
-- Memoization of expensive computations
-- Efficient re-renders with React hooks
-- Optimized bundle size with Vite
-
-## Browser Support
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
 
 ## License
 

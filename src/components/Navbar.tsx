@@ -9,12 +9,15 @@ import bell from '../assets/imgs/icon.svg';
 import comment from '../assets/imgs/comment.svg';
 import { useState } from "react";
 import { AppItem } from "../models/data";
+import { useApi } from "../hooks/useApi"
+import { UserData } from "../models/data"
 
 // border-gray-200
 export default function Navbar() {
   const [activeTab, setActiveTab] = useState("revenue");
   const [appsOpen, setAppsOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
+  const { data: userData } = useApi<UserData>("/user")
 
   const tabs = [
     { name: "Home", icon: home, activeIcon: home },
@@ -62,11 +65,11 @@ export default function Navbar() {
         <div className="p-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-gray-800 text-white rounded-full flex items-center justify-center font-bold">
-              OJ
+              {`${userData?.first_name[0]} ${userData?.last_name[0]}`}
             </div>
             <div>
-              <p className="font-semibold text-gray-900">Olivier Jones</p>
-              <p className="text-sm text-gray-600">olivierjones@gmail.com</p>
+              <p className="font-semibold text-gray-900">{`${userData?.first_name} ${userData?.last_name}`}</p>
+              <p className="text-sm text-gray-600">{`${userData?.email}`}</p>
             </div>
           </div>
         </div>

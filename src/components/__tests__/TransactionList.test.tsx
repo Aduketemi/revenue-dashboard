@@ -8,21 +8,35 @@ import TransactionList from "../TransactionList"
 describe("TransactionList", () => {
   const mockTransactions = [
     {
-      id: "1",
-      title: "Psychology of Money",
-      author: "Roy Cash",
       amount: 600,
-      date: "Apr 03,2022",
-      icon: "✓",
+      metadata: {
+        name: 'Roy Cash',
+        type: 'product',
+        email: 'roy@yopmail.com',
+        quantity: 7,
+        country: 'Nigeria',
+        product_name: 'Psychology of Money'
+      },
+      payment_reference: 'jdnhsjjsn73663',
+      status: 'pending',
+      type: 'deposit',
+      date: 'Apr 03,2022'
     },
     {
-      id: "2",
-      title: "Buy me a coffee",
-      author: "Jonathan Smart",
       amount: 100,
-      date: "Apr 02,2022",
-      icon: "✓",
-    },
+      metadata: {
+        name: 'Jonathan Smart',
+        type: 'product',
+        email: 'Jonathan@yopmail.com',
+        quantity: 7,
+        country: 'Nigeria',
+        product_name: 'Buy me a coffee'
+      },
+      payment_reference: 'j455hsjjsn73663',
+      status: 'pending',
+      type: 'withdrawal',
+      date: 'Apr 02,2022'
+    }
   ]
 
   it("renders transaction count", () => {

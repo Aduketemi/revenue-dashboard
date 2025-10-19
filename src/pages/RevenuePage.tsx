@@ -3,14 +3,13 @@ import RevenueChart from "../components/RevenueChart"
 import MetricsPanel from "../components/MetricsPanel"
 import TransactionList from "../components/TransactionList"
 import { useApi } from "../hooks/useApi"
-import { Transaction, UserData, WalletData } from "../models/data"
+import { Transaction, WalletData } from "../models/data"
 
 interface RevenuePageProps {
   onFilterClick?: () => void
 }
 
 export default function RevenuePage({ onFilterClick }: RevenuePageProps) {
-  const { data: userData } = useApi<UserData>("/user")
   const { data: walletData } = useApi<WalletData>("/wallet")
   const { data: transactionsData } = useApi<Transaction[]>("/transactions")
 
@@ -35,7 +34,7 @@ export default function RevenuePage({ onFilterClick }: RevenuePageProps) {
     <div className="p-8 max-w-7xl mx-auto">
       <div className="grid grid-cols-3 gap-8">
         <div className="col-span-2">
-          <BalanceCard balance={userData?.balance || 120500} />
+          <BalanceCard balance={walletData?.balance || 120500} />
           <RevenueChart data={chartData} />
         </div>
         <div>
